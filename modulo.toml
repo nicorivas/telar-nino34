@@ -4,16 +4,18 @@
 nombre = "nino34"
 descripcion = "la temperatura del mar en Niño 3.4 y el mapa del Pacífico"
 
-[app]
+[vistas.apps]
+aparece = "apps"
 nombre = "niño 3.4"
-pagina = ["bin/nino34", "pagina"]
+comando = ["bin/nino34", "pagina"]
 
 [periodicos.bajar]
 cuando = "30 7,15 * * *"
 comando = "bin/nino34 bajar"
 descripcion = "baja la serie diaria de Niño 3.4 (Climate Reanalyzer) y el mapa del Pacífico (NCEI)"
 
-[resultado]
+[vistas.dia]
+aparece = "dia"
 carpeta = "~/.local/state/nino34"
 
 [requiere]

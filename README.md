@@ -14,7 +14,8 @@ Hovering says the date or the place, and the values.
 
 ## Install
 
-You need telar with modules installed from a repository (0.3 or later: `uv tool install 'telar[serve,bus]'`),
+You need a telar that reads `[vistas]` (the release after 0.18.0: `uv tool install 'telar[serve,bus]'`; with an
+older one, install the catalog's version, `telar modulos instalar nino34`),
 Python 3.11+, and [uv](https://docs.astral.sh/uv/) for the map (it installs netCDF4 by itself).
 
 ```sh
@@ -30,7 +31,7 @@ jobs. On the latter, `telar periodicos aplicar` puts the download in its crontab
 | --- | --- | --- |
 | `bin/nino34 bajar` | downloads the series (Climate Reanalyzer's JSON) and the map, and leaves `~/.local/state/nino34/YYYY-MM-DD.json` (keeps 30 days) | the scheduled job `nino34-bajar` (7:30 and 15:30), where telar's scheduled jobs live |
 | `bin/pacifico-sst` | reads NCEI's daily netCDF and reduces it to a 1° grid | called by `bajar` |
-| `bin/nino34 pagina` | reads the latest day (`telar resultado nino34`, over the bus if it lives on another machine) and builds the page: a canvas with the HTML of the chart and the map | the machine that shows the app |
+| `bin/nino34 pagina` | reads the latest day (`telar vista nino34 --aparece dia`, over the bus if it lives on another machine) and builds the page: a canvas with the HTML of the chart and the map | the machine that shows the app |
 
 If the map fails, the chart still comes out, and the error is in `telar periodicos log nino34-bajar`.
 

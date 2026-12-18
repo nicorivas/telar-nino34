@@ -6,7 +6,7 @@
                                  DIR/AAAA-MM-DD.json, compacto (lo corre el periódico `nino34-bajar`
                                  del servidor; DIR por omisión ~/.local/state/nino34)
   nino34 pagina                  la página de la app `nino34`: lee el último
-                                 resultado (`telar resultado nino34`, vive en el servidor), arma
+                                 resultado (`telar vista nino34 --aparece dia`, vive en el servidor), arma
                                  ~/.local/state/nino34/nino34.html y escribe el JSON de la página
 
 El dibujo lo hace el HTML en el panel, al ancho que tenga: cada carácter braille son 2×4 puntos.
@@ -99,7 +99,7 @@ def _num(x: float, signo=False) -> str:
 
 def pagina() -> int:
     try:
-        r = subprocess.run(["telar", "resultado", "nino34", "--json"], capture_output=True, text=True, timeout=60)
+        r = subprocess.run(["telar", "vista", "nino34", "--json", "--aparece", "dia"], capture_output=True, text=True, timeout=60)
         res = json.loads(r.stdout)
     except (OSError, subprocess.TimeoutExpired, ValueError) as e:
         res = {"ok": False, "error": str(e)}
